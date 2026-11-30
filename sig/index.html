@@ -265,6 +265,10 @@ input[type=number]:focus-visible,select:focus-visible{outline:2px solid var(--na
         <p><b>¿Tienes un terreno o un negocio en esta zona?</b> Si quieres desarrollarlo, venderlo o asociarte, escríbenos y lo revisamos contigo.</p>
         <a class="btn" id="cta-mail" href="mailto:asteriacapitalpartners@gmail.com">Escríbenos</a>
       </div>
+      <div class="cta" id="cta-obra">
+        <p><b id="cta-obra-t">¿Vas a construir o adecuar aquí?</b> <span id="cta-obra-d">Construimos y remodelamos locales, restaurantes, oficinas y obra civil en la CDMX, con permisos incluidos.</span></p>
+        <a class="btn" id="cta-obra-a" href="/construccion.htm#cotizar">Cotizar mi obra</a>
+      </div>
       <div class="acts">
         <button type="button" class="ghost" id="a-copy">Copiar liga</button>
         <a class="btn ghost" id="a-gmaps" href="#" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -813,5 +817,25 @@ Responde SOLO JSON: {"clave":"texto exacto o null","sobre_vialidad":true/false,"
   finally{btn.disabled=false;btn.textContent="Verificar la clave con Claude";}});
 </script>
 
+<script>
+/* Llamado a obra: adapta el texto al uso de suelo del punto consultado y lleva a la landing que corresponde. */
+(function(){
+  var cl=document.getElementById("r-clave"),ds=document.getElementById("r-desc"),sh=document.getElementById("r-sheet"),a=document.getElementById("cta-obra-a"),t=document.getElementById("cta-obra-t"),d=document.getElementById("cta-obra-d");
+  if(!cl||!a) return;
+  function upd(){
+    var k=(cl.textContent||"")+" "+(ds.textContent||""),z=(sh.textContent||""),com=/\b(HC|HO|HM|CB|CU|E|I)\b|comercio|oficinas|mixto|centro urbano|centro de barrio/i.test(k);
+    var u="/construccion.htm";
+    if(/Miguel Hidalgo/i.test(z)&&com) u="/construccion-locales-polanco.htm";
+    else if(/Cuauht/i.test(z)&&com) u="/construccion-locales-roma-condesa-juarez.htm";
+    else if(com) u="/remodelacion-locales-comerciales-cdmx.htm";
+    else u="/obra-civil-cdmx.htm";
+    a.href=u+"#cotizar";
+    t.textContent=com?"¿Vas a abrir un negocio aquí?":"¿Vas a construir o ampliar aquí?";
+    d.textContent=com?"Este uso de suelo permite comercio u oficinas. Adecuamos tu local, restaurante u oficina con permisos incluidos.":"Hacemos ampliaciones, estructura y obra civil en la CDMX, revisando primero lo que permite tu uso de suelo.";
+  }
+  new MutationObserver(upd).observe(cl,{childList:true,characterData:true,subtree:true});
+  a.addEventListener("click",function(){ if(typeof gtag==="function") gtag("event","sig_cta_obra",{destino:a.getAttribute("href"),zona:sh.textContent||""}); });
+})();
+</script>
 </body>
 </html>

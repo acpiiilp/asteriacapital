@@ -96,10 +96,10 @@
     },
     {
       "@type": "Question",
-      "name": "¿Cómo se determina el cap rate de un local u oficina?",
+      "name": "¿Qué es el cap rate y cómo lo calculan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El cap rate es el rendimiento anual que un comprador le exige a un inmueble que renta. Partimos de la TIIE a 28 días que publica Banxico, lo que rinde el dinero con muy poco riesgo en México, y le sumamos un premio por riesgo: 2.5 puntos en zonas AAA como Polanco o Lomas, 3.25 en zonas consolidadas, 4 en zonas medias y 5 en zonas con más riesgo o mercado débil. A más riesgo, más retorno exige el comprador y menor es el valor. El valor se calcula como la renta neta anual dividida entre el cap rate."
+        "text": "Es lo que un comprador quiere ganar al año por cada peso que paga por un inmueble que renta. Empezamos con lo que paga el banco casi sin riesgo (la tasa de Banxico, TIIE) y le sumamos un extra por el riesgo de la zona: 2.5 puntos en zonas como Polanco o Lomas y hasta 5 puntos en zonas con más riesgo. Más riesgo significa que el comprador quiere ganar más, y por eso paga menos. El valor es lo que te deja el inmueble al año dividido entre ese porcentaje."
       }
     }
   ]
@@ -446,7 +446,7 @@ body{display:block;background:var(--bone)}
 <div class="card">
   <p class="eyebrow">Asteria Capital · Valuación</p>
   <h1 class="title">¿Cuánto vale<br><em>tu terreno</em> en CDMX?</h1>
-  <p class="subtitle">Ingresa los datos de tu predio o inmueble y calcularemos el valor estimado con base en zona, densidad, uso de suelo, potencial de desarrollo y, si no es vivienda, las rentas que genera. (Asteria Capital no es un perito valuador).</p>
+  <p class="subtitle">Pon la dirección y unos datos de tu terreno o inmueble y te decimos cuánto vale, aproximadamente. Es gratis. (Asteria Capital no es perito valuador).</p>
 
   <!-- 1. Dirección -->
   <div class="field">
@@ -477,8 +477,8 @@ body{display:block;background:var(--bone)}
     <button class="mode-btn" id="mode-refit" type="button">Inmueble construido</button>
   </div>
   <div class="mode-toggle prec-toggle" role="group" aria-label="Nivel de detalle">
-    <button class="mode-btn active" id="prec-simple" type="button">Versión simple</button>
-    <button class="mode-btn" id="prec-avanzado" type="button">Versión avanzada</button>
+    <button class="mode-btn active" id="prec-simple" type="button">Rápida</button>
+    <button class="mode-btn" id="prec-avanzado" type="button">Detallada</button>
   </div>
   <p class="tiie-live" id="tiie-live"></p>
 
@@ -502,30 +502,30 @@ body{display:block;background:var(--bone)}
           </select>
           <svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <span class="hint">Vivienda se valúa por precio de vivienda nueva de la zona −25 %. Lo demás, por las rentas que genera (cap rate).</span>
+        <span class="hint">Casa o departamento: vale lo que cuesta uno nuevo en tu zona, menos 25 % por ser usado. Local, oficina o bodega: vale según cuánto renta.</span>
       </div>
       <div class="field">
         <label class="label" for="inp-builtsqm">M² construidos totales</label>
         <input type="number" id="inp-builtsqm" class="input" placeholder="ej. 450" min="1" step="1">
-        <span class="hint">Incluye estacionamiento. El 80 % se considera vendible o rentable.</span>
+        <span class="hint">Todo lo construido, con estacionamiento. Contamos el 80 % como útil.</span>
       </div>
     </div>
     <div class="field" id="renta-wrap" style="display:none">
-      <label class="label" for="inp-renta">¿Cuánto deja hoy? Renta mensual (MXN, sin IVA)</label>
+      <label class="label" for="inp-renta">¿Cuánto te pagan de renta al mes? (sin IVA)</label>
       <input type="number" id="inp-renta" class="input" placeholder="Opcional · ej. 85000" min="0" step="500">
-      <span class="hint">Si está vacío o no lo sabes, usamos la renta de mercado de la zona según los estudios de Asteria.</span>
+      <span class="hint">Si está vacío o no lo sabes, déjalo en blanco: usamos lo que se renta normalmente en tu zona.</span>
     </div>
     <div id="adv-inm" style="display:none">
       <div class="adv-grid">
-        <div class="field" id="adv-piso-wrap"><label class="label" for="adv-piso">Ubicación del local</label><div class="sel-wrap"><select id="adv-piso" class="sel"><option value="pb_calle">Planta baja con frente a calle</option><option value="pb_interior">Planta baja sin frente a calle</option><option value="alto">Piso superior</option><option value="sotano">Sótano</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="field"><label class="label" for="adv-m2r">M² rentables / vendibles</label><input type="number" id="adv-m2r" class="input" placeholder="Por defecto 80 % de lo construido" min="1"></div>
-        <div class="field" id="adv-gastos-wrap"><label class="label" for="adv-gastos">Gastos no recuperables (%)</label><input type="number" id="adv-gastos" class="input" placeholder="8" min="0" max="40" step="0.5"><span class="hint">Predial, seguro, mantenimiento que no paga el inquilino.</span></div>
-        <div class="field" id="adv-vac-wrap"><label class="label" for="adv-vac">Vacancia esperada (%)</label><input type="number" id="adv-vac" class="input" placeholder="5 (oficinas 10)" min="0" max="50" step="0.5"></div>
-        <div class="field" id="adv-spread-wrap"><label class="label" for="adv-spread">Spread sobre TIIE (puntos)</label><input type="number" id="adv-spread" class="input" placeholder="Automático por zona (2.5 a 5)" min="0" max="10" step="0.25"></div>
-        <div class="field" id="adv-desc-wrap"><label class="label" for="adv-desc">Descuento vs vivienda nueva (%)</label><input type="number" id="adv-desc" class="input" placeholder="25" min="0" max="60" step="1"><span class="hint">Más alto si necesita remodelación (los estudios muestran −26 % a −43 %).</span></div>
+        <div class="field" id="adv-piso-wrap"><label class="label" for="adv-piso">¿Dónde está el local?</label><div class="sel-wrap"><select id="adv-piso" class="sel"><option value="pb_calle">Planta baja con frente a calle</option><option value="pb_interior">Planta baja, sin vista a la calle</option><option value="alto">Piso superior</option><option value="sotano">Sótano</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="field"><label class="label" for="adv-m2r">M² útiles (los que se rentan o venden)</label><input type="number" id="adv-m2r" class="input" placeholder="Por defecto 80 % de lo construido" min="1"></div>
+        <div class="field" id="adv-gastos-wrap"><label class="label" for="adv-gastos">Gastos que pagas tú (%)</label><input type="number" id="adv-gastos" class="input" placeholder="8" min="0" max="40" step="0.5"><span class="hint">Predial, seguro y mantenimiento que no te paga el inquilino.</span></div>
+        <div class="field" id="adv-vac-wrap"><label class="label" for="adv-vac">Tiempo que estaría vacío al año (%)</label><input type="number" id="adv-vac" class="input" placeholder="5 (oficinas 10)" min="0" max="50" step="0.5"></div>
+        <div class="field" id="adv-spread-wrap"><label class="label" for="adv-spread">Extra por riesgo sobre la tasa de Banxico (puntos)</label><input type="number" id="adv-spread" class="input" placeholder="Lo ponemos solos según la zona (2.5 a 5)" min="0" max="10" step="0.25"></div>
+        <div class="field" id="adv-desc-wrap"><label class="label" for="adv-desc">Cuánto menos vale por ser usada (%)</label><input type="number" id="adv-desc" class="input" placeholder="25" min="0" max="60" step="1"><span class="hint">Súbelo si necesita remodelación (en nuestros estudios va de 26 % a 43 %).</span></div>
       </div>
     </div>
-    <p class="hint" id="land-opt-note" style="display:none;margin-top:4px">Opcional: llena también los datos del terreno abajo y comparamos el valor del inmueble contra el valor del terreno para desarrollar.</p>
+    <p class="hint" id="land-opt-note" style="display:none;margin-top:4px">Opcional: si llenas también los datos del terreno, te decimos qué vale más: el inmueble como está o el terreno para construir algo nuevo.</p>
   </div>
 
   <div class="field-row">
@@ -583,39 +583,39 @@ body{display:block;background:var(--bone)}
       </select>
       <svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <span class="hint">Según la Constancia de Zonificación o el PGDU vigente.</span>
-    <a class="sig-cta sig-link" href="/sig/" onclick="try{gtag('event','calc_cta_sig')}catch(e){}">¿No conoces tu uso de suelo? Consúltalo gratis en nuestro mapa SIG →</a>
+    <span class="hint">Viene en tu ficha o certificado de uso de suelo.</span>
+    <a class="sig-cta sig-link" href="/sig/" onclick="try{gtag('event','calc_cta_sig')}catch(e){}">¿No sabes tu uso de suelo? Búscalo gratis en nuestro mapa →</a>
   </div>
 </div>
 
 
   <!-- Potencial constructivo (versión avanzada) -->
   <div class="adv-land" id="adv-land">
-    <div class="refit-hdr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M3 17h14M5 17V7l5-4 5 4v10"/></svg>Potencial constructivo ajustado por normas</div>
-    <p class="hint" style="margin:-4px 0 12px">Con estos datos de la ficha SEDUVI recalculamos los m² realmente construibles (Normas 1, 2, 7, 11, 15, patrimonio y patios de iluminación) y llenamos arriba los m² y viviendas. <a class="sig-link" href="/sig/" style="color:var(--gold)">Consulta tu zonificación en el SIG</a>.</p>
+    <div class="refit-hdr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M3 17h14M5 17V7l5-4 5 4v10"/></svg>¿Cuánto puedes construir de verdad?</div>
+    <p class="hint" style="margin:-4px 0 12px">Tu ficha de SEDUVI dice un máximo, pero las reglas de construcción (ancho de calle, patrimonio, pendiente, número de departamentos) casi siempre lo bajan. Con estos datos lo calculamos y llenamos arriba los m² y departamentos. <a class="sig-link" href="/sig/" style="color:var(--gold)">Busca tus datos en nuestro mapa</a>.</p>
     <div class="adv-grid">
-      <div class="field"><label class="label" for="p-niv">Niveles de la zonificación</label><input type="number" id="p-niv" class="input" placeholder="ej. 6 (HM/6/20/M)" min="1" step="1"></div>
-      <div class="field"><label class="label" for="p-al">% área libre</label><input type="number" id="p-al" class="input" placeholder="ej. 20" min="0" max="95" step="1"></div>
-      <div class="field"><label class="label" for="p-lit">Densidad (literal)</label><div class="sel-wrap"><select id="p-lit" class="sel"><option value="">Sin dato</option><option value="A">A · 33 m²/viv</option><option value="M">M · 50 m²/viv</option><option value="B">B · 100 m²/viv</option><option value="MB">MB · 200 m²/viv</option><option value="R">R · 500 m²/viv</option><option value="Z">Z · según proyecto</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-      <div class="field"><label class="label" for="p-ficha">Sup. máx. de construcción de la ficha (m²)</label><input type="number" id="p-ficha" class="input" placeholder="Opcional, para comparar" min="0"></div>
-      <div class="field"><label class="label" for="p-frente">Frente del predio (m)</label><input type="number" id="p-frente" class="input" placeholder="ej. 10" min="1" step="0.1"></div>
-      <div class="field"><label class="label" for="p-fondo">Fondo del predio (m)</label><input type="number" id="p-fondo" class="input" placeholder="Por defecto superficie ÷ frente" min="1" step="0.1"></div>
-      <div class="field"><label class="label" for="p-w">Ancho de la calle (m)</label><input type="number" id="p-w" class="input" placeholder="Entre alineamientos, ej. 12" min="0" step="0.1"></div>
-      <div class="field"><label class="label" for="p-e">Altura de entrepiso (m)</label><input type="number" id="p-e" class="input" placeholder="3.00" min="2.3" max="4.5" step="0.05"></div>
-      <div class="field"><label class="label" for="p-pat">Patrimonio</label><div class="sel-wrap"><select id="p-pat" class="sel"><option value="">Ninguno</option><option value="acp">En Área de Conservación Patrimonial</option><option value="catalogado">Inmueble catalogado (INBAL / INAH / SEDUVI)</option><option value="colindante">Colinda con inmueble catalogado</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-      <div class="field" id="p-nexist-wrap" style="display:none"><label class="label" for="p-nexist">Niveles existentes (catalogado)</label><input type="number" id="p-nexist" class="input" placeholder="ej. 2" min="0" step="1"></div>
-      <div class="field" id="p-ncuadra-wrap" style="display:none"><label class="label" for="p-ncuadra">Niveles predominantes de la cuadra</label><input type="number" id="p-ncuadra" class="input" placeholder="Opcional" min="1" step="1"></div>
-      <div class="field"><label class="label" for="p-afect">Afectación / derecho de vía (m²)</label><input type="number" id="p-afect" class="input" placeholder="0" min="0"></div>
-      <div class="field"><label class="label" for="p-prod">Tamaño de vivienda objetivo (m²)</label><input type="number" id="p-prod" class="input" placeholder="55" min="20"></div>
-      <div class="field"><label class="label" for="p-n7">Lectura de la Norma 7</label><div class="sel-wrap"><select id="p-n7" class="sel"><option value="conservadora">Conservadora (recomendada)</option><option value="literal">Literal</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="field"><label class="label" for="p-niv">Pisos permitidos (de tu ficha)</label><input type="number" id="p-niv" class="input" placeholder="ej. 6 (HM/6/20/M)" min="1" step="1"></div>
+      <div class="field"><label class="label" for="p-al">% de área libre (de tu ficha)</label><input type="number" id="p-al" class="input" placeholder="ej. 20" min="0" max="95" step="1"></div>
+      <div class="field"><label class="label" for="p-lit">Letra de densidad (de tu ficha)</label><div class="sel-wrap"><select id="p-lit" class="sel"><option value="">Sin dato</option><option value="A">A · 33 m²/viv</option><option value="M">M · 50 m²/viv</option><option value="B">B · 100 m²/viv</option><option value="MB">MB · 200 m²/viv</option><option value="R">R · 500 m²/viv</option><option value="Z">Z · según proyecto</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="field"><label class="label" for="p-ficha">m² máximos que dice tu ficha</label><input type="number" id="p-ficha" class="input" placeholder="Opcional, para revisar" min="0"></div>
+      <div class="field"><label class="label" for="p-frente">Frente del terreno (m)</label><input type="number" id="p-frente" class="input" placeholder="ej. 10" min="1" step="0.1"></div>
+      <div class="field"><label class="label" for="p-fondo">Fondo del terreno (m)</label><input type="number" id="p-fondo" class="input" placeholder="Si no lo sabes, lo calculamos" min="1" step="0.1"></div>
+      <div class="field"><label class="label" for="p-w">Ancho de la calle (m)</label><input type="number" id="p-w" class="input" placeholder="De banqueta a banqueta, ej. 12" min="0" step="0.1"></div>
+      <div class="field"><label class="label" for="p-e">Altura de cada piso (m)</label><input type="number" id="p-e" class="input" placeholder="3.00" min="2.3" max="4.5" step="0.05"></div>
+      <div class="field"><label class="label" for="p-pat">¿Es zona o edificio histórico?</label><div class="sel-wrap"><select id="p-pat" class="sel"><option value="">No</option><option value="acp">Está en zona patrimonial</option><option value="catalogado">El edificio está protegido (catalogado)</option><option value="colindante">Está junto a un edificio protegido</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="field" id="p-nexist-wrap" style="display:none"><label class="label" for="p-nexist">Pisos que tiene hoy el edificio</label><input type="number" id="p-nexist" class="input" placeholder="ej. 2" min="0" step="1"></div>
+      <div class="field" id="p-ncuadra-wrap" style="display:none"><label class="label" for="p-ncuadra">Pisos que tienen casi todos en la cuadra</label><input type="number" id="p-ncuadra" class="input" placeholder="Opcional" min="1" step="1"></div>
+      <div class="field"><label class="label" for="p-afect">m² afectados por calle, ducto o barranca</label><input type="number" id="p-afect" class="input" placeholder="0" min="0"></div>
+      <div class="field"><label class="label" for="p-prod">Tamaño de departamento que quieres hacer (m²)</label><input type="number" id="p-prod" class="input" placeholder="55" min="20"></div>
+      <div class="field"><label class="label" for="p-n7">Cómo leer la regla de altura</label><div class="sel-wrap"><select id="p-n7" class="sel"><option value="conservadora">Prudente (recomendada)</option><option value="literal">Al pie de la letra</option></select><svg class="sel-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
     <label class="chk"><input type="checkbox" id="p-esq"> Predio en esquina</label>
     <div class="field" id="p-w2-wrap" style="display:none"><label class="label" for="p-w2">Ancho de la segunda calle (m)</label><input type="number" id="p-w2" class="input" placeholder="ej. 8" min="0" step="0.1"></div>
-    <label class="chk"><input type="checkbox" id="p-pbcom"> Planta baja comercial (4.50 m)</label>
-    <label class="chk"><input type="checkbox" id="p-colbajo"> Al fondo colinda con edificio de altura similar</label>
-    <label class="chk"><input type="checkbox" id="p-pend"> Terreno con pendiente mayor a 30 %</label>
-    <div class="field" id="p-pct65-wrap" style="display:none"><label class="label" for="p-pct65">% del terreno con pendiente mayor a 65 %</label><input type="number" id="p-pct65" class="input" placeholder="0" min="0" max="100"></div>
-    <div class="pot-preview" id="pot-preview"><p class="hint" style="padding:10px 16px">Captura superficie, frente, niveles y % de área libre para calcular el potencial.</p></div>
+    <label class="chk"><input type="checkbox" id="p-pbcom"> Planta baja de local (más alta, 4.50 m)</label>
+    <label class="chk"><input type="checkbox" id="p-colbajo"> Atrás hay un edificio de altura parecida</label>
+    <label class="chk"><input type="checkbox" id="p-pend"> El terreno está muy inclinado (más de 30 %)</label>
+    <div class="field" id="p-pct65-wrap" style="display:none"><label class="label" for="p-pct65">% del terreno que está casi vertical (más de 65 %)</label><input type="number" id="p-pct65" class="input" placeholder="0" min="0" max="100"></div>
+    <div class="pot-preview" id="pot-preview"><p class="hint" style="padding:10px 16px">Llena la superficie, el frente, los pisos y el % de área libre para ver cuánto puedes construir.</p></div>
   </div>
 
 <p style="font-family: var(--sans); font-size: 11px; color: var(--muted); margin-bottom: 12px; line-height: 1.4;">
@@ -795,8 +795,8 @@ body{display:block;background:var(--bone)}
   </div>
 
   <div class="faq-item">
-    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Cómo se determina el cap rate de un local u oficina?</div>
-    <div class="faq-a">El cap rate es el rendimiento anual que un comprador le exige a un inmueble que renta. Partimos de la TIIE a 28 días que publica Banxico, lo que rinde el dinero con muy poco riesgo en México, y le sumamos un premio por riesgo: 2.5 puntos en zonas AAA como Polanco o Lomas, 3.25 en zonas consolidadas, 4 en zonas medias y 5 en zonas con más riesgo o mercado débil. A más riesgo, más retorno exige el comprador y menor es el valor. El valor se calcula como la renta neta anual dividida entre el cap rate.</div>
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Qué es el cap rate y cómo lo calculan?</div>
+    <div class="faq-a">Es lo que un comprador quiere ganar al año por cada peso que paga por un inmueble que renta. Empezamos con lo que paga el banco casi sin riesgo (la tasa de Banxico, TIIE) y le sumamos un extra por el riesgo de la zona: 2.5 puntos en zonas como Polanco o Lomas y hasta 5 puntos en zonas con más riesgo. Más riesgo significa que el comprador quiere ganar más, y por eso paga menos. El valor es lo que te deja el inmueble al año dividido entre ese porcentaje.</div>
   </div>
 
   <div class="faq-item">
@@ -946,13 +946,13 @@ function potencial(p){
   let Seff=Math.max(0,S-afect);
   const ALd=(S<200&&AL>=40)?30:AL;                 // Norma 1, predios < 200 m²
   const SmaxFicha=(1-AL/100)*S*N0;                  // lo que imprime la ficha
-  out.steps.push(['Potencial de la ficha (Norma 1)',SmaxFicha]);
-  if(p.ficha>0&&Math.abs(p.ficha-SmaxFicha)/p.ficha>0.01){out.flags.push('La ficha dice '+FMT(Math.round(p.ficha))+' m² y el recálculo da '+FMT(Math.round(SmaxFicha))+' m²: revisa superficie o zonificación.');out.sem='amarillo';}
-  if(afect>0){out.flags.push('Afectación / derecho de vía (Norma 15): franja libre de construcción.');out.sem='rojo';}
-  if(p.pend){Seff=Seff*(1-Math.min(100,Math.max(0,p.pct65||0))/100);out.flags.push('Pendiente > 30 % (Norma 2): máximo 7 niveles.');if(out.sem==='verde')out.sem='amarillo';}
+  out.steps.push(['Lo que dice tu ficha de SEDUVI',SmaxFicha]);
+  if(p.ficha>0&&Math.abs(p.ficha-SmaxFicha)/p.ficha>0.01){out.flags.push('Tu ficha dice '+FMT(Math.round(p.ficha))+' m² y nuestra cuenta da '+FMT(Math.round(SmaxFicha))+' m²: revisa que los datos estén bien capturados.');out.sem='amarillo';}
+  if(afect>0){out.flags.push('Parte del terreno está afectada (calle, ducto o barranca): ahí no se puede construir.');out.sem='rojo';}
+  if(p.pend){Seff=Seff*(1-Math.min(100,Math.max(0,p.pct65||0))/100);out.flags.push('Terreno con mucha pendiente: máximo 7 pisos.');if(out.sem==='verde')out.sem='amarillo';}
   let N=N0;if(p.pend)N=Math.min(N,7);
-  if(p.pat==='acp'){if(p.nivCuadra>0)N=Math.min(N,p.nivCuadra);out.flags.push('Área de Conservación Patrimonial: requiere dictamen SEDUVI'+(p.nivCuadra>0?'':' (sin dato de la cuadra se usan los niveles de la zonificación)')+'.');if(out.sem==='verde')out.sem='amarillo';}
-  if(p.pat==='colindante'){out.flags.push('Colinda con inmueble catalogado: requiere opinión INAH / INBAL / SEDUVI.');if(out.sem==='verde')out.sem='amarillo';}
+  if(p.pat==='acp'){if(p.nivCuadra>0)N=Math.min(N,p.nivCuadra);out.flags.push('Zona patrimonial: necesitas permiso especial de SEDUVI y la altura debe parecerse a la de la cuadra'+(p.nivCuadra>0?'':' (como no pusiste los pisos de la cuadra, usamos los de tu ficha)')+'.');if(out.sem==='verde')out.sem='amarillo';}
+  if(p.pat==='colindante'){out.flags.push('Junto a un edificio protegido: necesitas visto bueno de INAH, INBAL o SEDUVI.');if(out.sem==='verde')out.sem='amarillo';}
   const desp=(1-ALd/100)*Seff, Smax=(1-AL/100)*Seff*N;
   const fondoC=desp/F, alArea=Seff-desp;
   const e=p.entrepiso>0?p.entrepiso:3, e1=p.pbCom?4.5:e;
@@ -968,27 +968,27 @@ function potencial(p){
     if(s>=fondoC)break;
     const a=Math.max(0,desp-s*F-dPost-dPatio);n7+=s*F;sum+=a;last=n;
   }
-  out.steps.push(['Terreno efectivo y niveles permitidos',Smax]);
-  if(n7>0)out.steps.push(['Remetimiento por ancho de calle (Norma 7)',-n7]);
-  if(dPost>0)out.steps.push(['Separación a colindancia posterior (Norma 7)',-dPost*last]);
-  if(dPatio>0)out.steps.push(['Patios de iluminación (NTC-PA 2024)',-dPatio*last]);
+  out.steps.push(['Después de quitar lo que no se puede construir',Smax]);
+  if(n7>0)out.steps.push(['Calle angosta: los pisos altos se recorren hacia atrás',-n7]);
+  if(dPost>0)out.steps.push(['Espacio libre al fondo (más de 6 pisos)',-dPost*last]);
+  if(dPatio>0)out.steps.push(['Patios para que entre luz',-dPatio*last]);
   let adj=Math.min(sum,Smax);
   if(p.pat==='catalogado'){
     const cr=p.crujia>0?p.crujia:6,ne=Math.max(0,p.nivExist||0);
     adj=Math.min(Smax,F*cr*ne+Math.max(0,desp-F*cr)*N);
-    out.steps.push(['Inmueble catalogado: se conserva la 1ª crujía ('+cr+' m)',null]);
-    out.flags.push('Inmueble catalogado: no se puede demoler; potencial calculado por crujía.');out.sem='rojo';
+    out.steps.push(['Edificio protegido: se conservan los primeros '+cr+' m del frente',null]);
+    out.flags.push('Edificio protegido: no se puede demoler; solo se puede ampliar atrás o arriba.');out.sem='rojo';
   }
   out.adj=Math.round(adj);out.smax=Math.round(SmaxFicha);out.niveles=p.pat==='catalogado'?N:last;
-  out.steps.push(['Potencial ajustado',adj]);
+  out.steps.push(['Lo que sí puedes construir',adj]);
   // Norma 11: densidad
   let viv=null;const lit=(p.lit||'').toUpperCase();
   if(LITERAL[lit]){const r=S/LITERAL[lit];viv=lit==='R'?Math.floor(r):(r-Math.floor(r)>=0.5?Math.ceil(r):Math.floor(r));}
   else if(lit==='Z'){viv=Math.max(1,Math.floor(adj/(p.producto||55)));}
   if(viv!=null){viv=Math.max(1,viv);out.viv=viv;out.tamMax=SmaxFicha/viv;
-    if(viv*(p.producto||55)<adj*0.999)out.flags.push('Densidad (Norma 11): '+viv+' viviendas de hasta '+FMT(Math.round(out.tamMax))+' m². La densidad, no la altura, limita este predio: haz unidades más grandes o usos no habitacionales.');}
+    if(viv*(p.producto||55)<adj*0.999)out.flags.push('Solo se permiten '+viv+' departamentos (de hasta '+FMT(Math.round(out.tamMax))+' m² cada uno). Aquí te limita el número de departamentos, no la altura: conviene hacerlos más grandes o meter locales u oficinas.');}
   out.vendible=Math.round(adj*(p.efic||0.80));
-  if(out.sem==='verde')out.flags.unshift(n7>0?'Potencial ajustado por altura de calle.':'Sin recortes por normas con los datos capturados.');
+  if(out.sem==='verde')out.flags.unshift(n7>0?'Solo hay que recorrer los pisos altos por el ancho de la calle.':'Con estos datos, puedes construir todo lo que dice tu ficha.');
   return out;
 }
 function readPot(){
@@ -997,11 +997,11 @@ function readPot(){
     entrepiso:v('p-e')||3,pbCom:c('p-pbcom'),literal:s('p-n7')==='literal',pat:s('p-pat'),nivExist:v('p-nexist'),nivCuadra:v('p-ncuadra'),crujia:v('p-crujia')||6,
     pend:c('p-pend'),pct65:v('p-pct65')||0,afect:v('p-afect')||0,colBajo:c('p-colbajo'),ficha:v('p-ficha'),producto:v('p-prod')||55,efic:0.80};
 }
-function semHTML(sem){const m={verde:['#2E7D5B','Verde'],amarillo:['#B7791F','Amarillo'],rojo:['#B23A2E','Rojo']}[sem];return '<span class="sem-dot" style="background:'+m[0]+'"></span>'+m[1];}
+function semHTML(sem){const m={verde:['#2E7D5B','Verde · sin problema'],amarillo:['#B7791F','Amarillo · necesita un permiso extra'],rojo:['#B23A2E','Rojo · hay una restricción fuerte']}[sem];return '<span class="sem-dot" style="background:'+m[0]+'"></span>'+m[1];}
 function potTable(o){
   return '<div class="pot-steps">'+o.steps.map(([l,v])=>'<div class="bd-row"><span class="bd-lbl">'+esc(l)+'</span><span class="bd-val">'+(v==null?'—':(v<0?'− ':'')+FMT(Math.round(Math.abs(v)))+' m²')+'</span></div>').join('')+
-    (o.viv!=null?'<div class="bd-row"><span class="bd-lbl">Viviendas permitidas (Norma 11)</span><span class="bd-val">'+o.viv+'</span></div>':'')+
-    '<div class="bd-row"><span class="bd-lbl">Vendible estimado (80 %)</span><span class="bd-val">'+FMT(o.vendible)+' m²</span></div>'+
+    (o.viv!=null?'<div class="bd-row"><span class="bd-lbl">Departamentos permitidos</span><span class="bd-val">'+o.viv+'</span></div>':'')+
+    '<div class="bd-row"><span class="bd-lbl">m² que se pueden vender (80 %)</span><span class="bd-val">'+FMT(o.vendible)+' m²</span></div>'+
     '<div class="bd-row"><span class="bd-lbl">Semáforo</span><span class="bd-val">'+semHTML(o.sem)+'</span></div></div>'+
     '<ul class="pot-flags">'+o.flags.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>';
 }
@@ -1014,7 +1014,7 @@ function recalcPot(){
   $id('p-ncuadra-wrap').style.display=p.pat==='acp'?'':'none';
   $id('p-pct65-wrap').style.display=p.pend?'':'none';
   const o=st.surface?potencial(p):null;st.pot=o;
-  if(!o){box.innerHTML='<p class="hint">Captura superficie, frente, niveles y % de área libre para calcular el potencial.</p>';return;}
+  if(!o){box.innerHTML='<p class="hint">Llena la superficie, el frente, los pisos y el % de área libre para ver cuánto puedes construir.</p>';return;}
   box.innerHTML=potTable(o);
   inpB.value=o.adj;st.buildable=o.adj>0?o.adj:null;
   if(o.viv!=null){inpU.value=o.viv;st.units=o.viv;}
@@ -1026,17 +1026,27 @@ function recalcPot(){
 // ══════════════════════════════════════════════════════════════════
 const UL={habitacional:'Habitacional',habitacional_mixto:'Habitacional Mixto',habitacional_comercio_pb:'Habitacional con comercio en PB',comercial:'Comercial (sin vivienda)',oficinas:'Oficinas'};
 const TL={vivienda:'Vivienda',local:'Local comercial',oficina:'Oficina',consultorio:'Consultorio / clínica',bodega:'Bodega / nave'};
+function simpleWarn(w){
+  if(/muy arriba/.test(w))return 'Te pagan bastante más de lo normal en la zona. Si el inquilino se va, el valor podría bajar a unos '+MXN(+(w.match(/\d{5,}$/)||[0])[0])+'.';
+  if(/debajo del mercado/.test(w))return 'Te pagan menos de lo normal en la zona: al renovar el contrato podrías subir la renta.';
+  if(/bodega/.test(w))return 'Para bodegas aún no tenemos estudio propio: la renta es un estimado.';
+  if(/estimada por nivel de zona/.test(w))return 'No tenemos estudio de rentas de esta colonia: usamos un promedio de zonas parecidas.';
+  if(/promedio de la zona/.test(w))return 'No tenemos estudio de esta colonia: usamos el precio promedio de la zona.';
+  return w;
+}
 function capExplain(v){
   const ti=v.tiie.valor,typ=v.tipo==='oficina'?0.5:(v.tipo==='consultorio'||v.tipo==='bodega')?0.25:0;
-  const tiers=[['Zona AAA','Polanco, Lomas, Masaryk, Prado Norte',2.5],['Zona consolidada','Roma Norte, Condesa, Juárez, Del Valle',3.25],['Zona media','Narvarte, Roma Sur, Escandón, Santa Fe',4.0],['Más riesgo o mercado débil','Centro, Doctores, oriente de la ciudad',5.0]];
+  const tiers=[['Zona AAA','Polanco, Lomas, Masaryk',2.5],['Zona buena','Roma Norte, Condesa, Del Valle',3.25],['Zona media','Narvarte, Roma Sur, Santa Fe',4.0],['Zona con más riesgo','Centro, Doctores, oriente',5.0]];
   const rows=tiers.map(([n,ej,s])=>{const sp=Math.min(5,s+typ),cap=ti+sp,val=v.noiAnual/(cap/100),cur=Math.abs(sp-v.spread)<0.001;
-    return '<tr'+(cur?' class="cur"':'')+'><td>'+n+'<small>'+ej+'</small></td><td>+'+sp.toFixed(2)+'</td><td>'+cap.toFixed(2)+'%</td><td>'+compact(val)+'</td></tr>';}).join('');
-  return '<div class="cap-explain"><p class="cap-h">¿Cómo se determina el cap rate?</p>'+
-    '<p>Es el rendimiento anual que un comprador le exige al inmueble. Partimos de la <b>TIIE a 28 días ('+ti.toFixed(2)+'% hoy)</b>, lo que rinde el dinero con muy poco riesgo en México, y le sumamos un premio por riesgo según la zona'+(typ?' y el tipo de inmueble':'')+'.</p>'+
-    '<p class="cap-rule">Más riesgo vs la TIIE → el comprador exige más retorno → el inmueble vale menos.</p>'+
-    '<p>Valor = renta neta anual ÷ cap rate. Con la misma renta neta de este inmueble ('+MXN(v.noiAnual)+' al año):</p>'+
-    '<table class="cap-tbl"><thead><tr><th>Zona</th><th>Spread</th><th>Cap rate</th><th>Valor</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    (typ?'<p class="hint">Incluye +'+typ+' pts por tipo de inmueble ('+(v.tipo==='oficina'?'las oficinas tienen más vacancia':'mercado más chico')+').</p>':'')+'</div>';
+    return '<tr'+(cur?' class="cur"':'')+'><td>'+n+(cur?' ← tu zona':'')+'<small>'+ej+'</small></td><td>'+cap.toFixed(1)+'%</td><td>'+compact(val)+'</td></tr>';}).join('');
+  return '<div class="cap-explain"><p class="cap-h">¿Cómo sacamos este valor?</p>'+
+    '<p>Quien compra un inmueble para rentarlo se pregunta: <b>¿cuánto me va a dejar al año por cada peso que pago?</b></p>'+
+    '<p><b>1.</b> Si guardara su dinero en el banco, hoy ganaría cerca de <b>'+ti.toFixed(1)+'% al año</b> casi sin riesgo (es la tasa de Banxico, la TIIE).</p>'+
+    '<p><b>2.</b> Un inmueble tiene más riesgo que el banco (puede quedarse vacío, el inquilino puede dejar de pagar), así que el comprador pide ganar <b>más</b> que eso. Entre más riesgosa la zona, más pide.</p>'+
+    '<p class="cap-rule">Más riesgo → el comprador quiere ganar más → paga menos por el inmueble.</p>'+
+    '<p>A lo que pide ganar al año se le llama <b>cap rate</b>. Tu inmueble te deja <b>'+MXN(v.noiAnual)+' al año</b> (ya sin gastos ni meses vacíos). Así cambia lo que pagaría un comprador según la zona:</p>'+
+    '<table class="cap-tbl"><thead><tr><th>Zona</th><th>Pide ganar al año</th><th>Pagaría</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (typ?'<p class="hint">'+(v.tipo==='oficina'?'En oficinas el comprador pide un poco más porque hoy hay muchas vacías.':'En este tipo de inmueble el comprador pide un poco más porque hay menos compradores.')+'</p>':'')+'</div>';
 }
 function zoneTagHTML(zoneName){return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="13" height="13"><path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6c0 3.5 4.5 8.5 4.5 8.5s4.5-5 4.5-8.5C12.5 3.5 10.5 1.5 8 1.5z"/><circle cx="8" cy="6" r="1.5"/></svg> '+esc(zoneName);}
 function showLandRows(on){document.querySelectorAll('.land-only').forEach(el=>el.style.display=on?'':'none');}
@@ -1049,7 +1059,7 @@ function renderResults(result){
   if(result.mode==='refit'&&result.val){
     const v=result.val,land=result.land&&result.land.calc;
     setTxt('res-eyebrow','Estimación de valor · '+TL[v.tipo]);
-    setTxt('lbl-jv','Valor estimado del inmueble');setTxt('lbl-cash',v.metodo==='cap'?'Cap rate aplicado':'Precio / m² aplicado');
+    setTxt('lbl-jv','Valor estimado del inmueble');setTxt('lbl-cash',v.metodo==='cap'?'Lo que pide ganar un comprador al año':'Precio por m² que usamos');
     $id('disp-jv').textContent=MXN(v.valor.mid);
     $id('disp-cash').textContent=v.metodo==='cap'?PCT(v.cap):MXN(v.pm)+' /m²';
     $id('res-zone-tag').innerHTML=zoneTagHTML(zoneName);
@@ -1057,26 +1067,26 @@ function renderResults(result){
     $id('sec-mkt-ref').style.display='none';
     // detalle
     let capHTML='';const rows=[];const R=(l,x)=>rows.push('<div class="bd-row"><span class="bd-lbl">'+l+'</span><span class="bd-val">'+x+'</span></div>');
-    R('Rango estimado',MXN(v.valor.lo)+' — '+MXN(v.valor.hi));
-    if(land){R('Valor del terreno para desarrollar (aportación)',MXN(land.jvMid));R('Lo que vale más hoy',v.valor.mid>=land.jvMid?'El inmueble como está':'El terreno para desarrollar');}
-    R('Nivel de zona',esc(v.zona.label)+(v.zona.nombre?' · '+esc(v.zona.nombre):''));
+    R('Puede valer entre',MXN(v.valor.lo)+' — '+MXN(v.valor.hi));
+    if(land){R('Si lo vendes como terreno para construir, vale',MXN(land.jvMid));R('¿Qué vale más?',v.valor.mid>=land.jvMid?'El inmueble como está':'El terreno para construir algo nuevo');}
+    R('Tu zona',esc(v.zona.label.replace('Zona consolidada','Zona buena').replace(' o mercado débil',''))+(v.zona.nombre?' · '+esc(v.zona.nombre):''));
     if(v.metodo==='cap'){
-      R('TIIE 28 días',PCT(v.tiie.valor,4)+' <small>('+esc(v.tiie.fecha)+', '+esc(v.tiie.fuente)+')</small>');
-      R('Spread por zona y tipo','+ '+PCT(v.spread));
-      R('Cap rate',PCT(v.cap));
-      R('m² rentables',FMT(v.m2Rentables)+' m²');
-      R('Renta de mercado estimada',MXN(v.rentaMercadoM2)+' /m²/mes · '+MXN(v.rentaMercadoMes)+' /mes');
-      if(v.rentaActual)R('Renta actual (capturada)',MXN(v.rentaActual)+' /mes');
-      R('Ingreso neto anual (NOI)',MXN(v.noiAnual)+' <small>(vacancia '+Math.round(v.vacancia*100)+' %, gastos '+Math.round(v.gastos*100)+' %)</small>');
-      if(v.rentaActual)R('Valor con renta de mercado',MXN(v.valorConRentaMercado));
-      R('Fuente de rentas',esc(v.zona.fuenteRenta));
+      R('Lo que paga el banco hoy (tasa de Banxico)',PCT(v.tiie.valor,2)+' al año <small>('+esc(v.tiie.fecha)+')</small>');
+      R('Extra que pide el comprador por el riesgo','+ '+PCT(v.spread));
+      R('Lo que pide ganar al año (cap rate)',PCT(v.cap));
+      R('m² que se pueden rentar',FMT(v.m2Rentables)+' m²');
+      R('Lo que se renta normalmente en tu zona',MXN(v.rentaMercadoMes)+' al mes <small>('+MXN(v.rentaMercadoM2)+' por m²)</small>');
+      if(v.rentaActual)R('Lo que te pagan hoy',MXN(v.rentaActual)+' al mes');
+      R('Lo que te queda al año',MXN(v.noiAnual)+' <small>(ya quitando '+Math.round(v.gastos*100)+' % de gastos y '+Math.round(v.vacancia*100)+' % de tiempo vacío)</small>');
+      if(v.rentaActual)R('Valor si cobraras lo normal de la zona',MXN(v.valorConRentaMercado));
+      R('De dónde sacamos las rentas',esc(v.zona.fuenteRenta));
       capHTML=capExplain(v);
     }else{
-      R('Precio vivienda nueva',MXN(v.pmNuevo)+' /m² <small>('+esc(v.pmFuente)+')</small>');
-      R('Descuento por ser usada','− '+Math.round(v.descuento*100)+' %');
-      R('m² vendibles',FMT(v.m2Rentables)+' m²');
+      R('Precio de vivienda nueva en tu zona',MXN(v.pmNuevo)+' por m² <small>('+esc(v.pmFuente)+')</small>');
+      R('Le quitamos por ser usada','− '+Math.round(v.descuento*100)+' %');
+      R('m² que se pueden vender',FMT(v.m2Rentables)+' m²');
     }
-    inm.innerHTML='<div class="bd-sec"><span class="bd-sec-lbl">Cómo se calculó</span></div>'+rows.join('')+capHTML+(v.warnings&&v.warnings.length?'<ul class="pot-flags">'+v.warnings.map(w=>'<li>'+esc(/^La renta actual está muy arriba/.test(w)?w.replace(/\d{5,}$/,m=>MXN(+m)):w)+'</li>').join('')+'</ul>':'');
+    inm.innerHTML='<div class="bd-sec"><span class="bd-sec-lbl">Así lo calculamos</span></div>'+rows.join('')+capHTML+(v.warnings&&v.warnings.length?'<ul class="pot-flags">'+v.warnings.map(w=>'<li>'+esc(simpleWarn(w))+'</li>').join('')+'</ul>':'');
     inm.style.display='';
     showLandRows(!!land);
     setTxt('bd-zone',zoneName);setTxt('bd-x',st.surface?FMT(st.surface)+' m²':'—');setTxt('bd-sb',st.buildable?FMT(st.buildable)+' m²':'—');
@@ -1122,14 +1132,14 @@ function renderResults(result){
   $id('bd-t').textContent=c.t+' años';
   if(result.nohab){
     const n=result.nohab;
-    inm.innerHTML='<div class="bd-sec"><span class="bd-sec-lbl">Uso no habitacional · valor por rentas</span></div>'+
-      '<div class="bd-row"><span class="bd-lbl">Renta de mercado del producto terminado</span><span class="bd-val">'+MXN(n.rentaMercadoM2)+' /m²/mes</span></div>'+
-      '<div class="bd-row"><span class="bd-lbl">TIIE 28 + spread = cap rate</span><span class="bd-val">'+PCT(n.tiie.valor)+' + '+PCT(n.spread)+' = '+PCT(n.cap)+'</span></div>'+
-      '<div class="bd-row"><span class="bd-lbl">Valor del m² terminado (renta capitalizada)</span><span class="bd-val">'+MXN(n.Pm)+' /m²</span></div>'+
-      '<div class="bd-row"><span class="bd-lbl">Nivel de zona</span><span class="bd-val">'+esc(n.zona.label)+'</span></div>';
+    inm.innerHTML='<div class="bd-sec"><span class="bd-sec-lbl">Terreno para locales u oficinas · valor según lo que se rentaría</span></div>'+
+      '<div class="bd-row"><span class="bd-lbl">Lo que se rentaría cada m² ya construido</span><span class="bd-val">'+MXN(n.rentaMercadoM2)+' al mes</span></div>'+
+      '<div class="bd-row"><span class="bd-lbl">Lo que pide ganar un comprador al año (tasa de Banxico + extra por riesgo)</span><span class="bd-val">'+PCT(n.tiie.valor)+' + '+PCT(n.spread)+' = '+PCT(n.cap)+'</span></div>'+
+      '<div class="bd-row"><span class="bd-lbl">Lo que valdría cada m² ya construido</span><span class="bd-val">'+MXN(n.Pm)+' /m²</span></div>'+
+      '<div class="bd-row"><span class="bd-lbl">Tu zona</span><span class="bd-val">'+esc(n.zona.label)+'</span></div>';
     inm.style.display='';
   }
-  if(st.prec==='avanzado'&&st.pot){pot.innerHTML='<div class="bd-sec"><span class="bd-sec-lbl">Potencial constructivo ajustado por normas</span></div>'+potTable(st.pot)+'<p class="hint" style="padding:8px 16px">Estimación con supuestos simples. Validar con CUZUS, DRO y, en patrimonio, dictamen SEDUVI / INBAL / INAH.</p>';pot.style.display='';}
+  if(st.prec==='avanzado'&&st.pot){pot.innerHTML='<div class="bd-sec"><span class="bd-sec-lbl">Cuánto puedes construir de verdad</span></div>'+potTable(st.pot)+'<p class="hint" style="padding:8px 16px">Es un cálculo aproximado. Antes de comprar o construir, confírmalo con tu Certificado de Uso de Suelo y un arquitecto responsable de obra (DRO).</p>';pot.style.display='';}
   const a=slider.value/100;alphaDisp.textContent=slider.value+'%';
   upPartial(a,result);
   lastCalc=result;lastRefitCalc=null;
@@ -1212,7 +1222,7 @@ helpBtn.addEventListener('click',()=>{const h=seduvi.hasAttribute('hidden');h?se
 slider.addEventListener('input',()=>{const a=slider.value/100;alphaDisp.textContent=slider.value+'%';if(lastCalc)upPartial(a,lastCalc);if(lastRefitCalc)upPartial(a,lastRefitCalc);});
 cta.addEventListener('click',async()=>{cta.disabled=true;cta.textContent='Calculando...';try{const result=await doCalc();if(!result){cta.disabled=false;cta.textContent='Calcular valor estimado';return;}renderResults(result);sendLeadEmail(result);}finally{cta.disabled=false;cta.textContent='Calcular valor estimado';}});
 // TIIE del día visible desde el inicio
-postJSON(VAL_URL,{accion:'tiie'}).then(d=>{if(d&&d.tiie){const el=$id('tiie-live');if(el)el.textContent='TIIE 28 hoy: '+d.tiie.valor.toFixed(4)+'% ('+d.tiie.fecha+')';}}).catch(()=>{});
+postJSON(VAL_URL,{accion:'tiie'}).then(d=>{if(d&&d.tiie){const el=$id('tiie-live');if(el)el.textContent='Tasa de Banxico hoy: '+d.tiie.valor.toFixed(2)+'% al año ('+d.tiie.fecha+')';}}).catch(()=>{});
 syncUI();
 log('Calculadora v3.0 API | ?debug=1 para log en página');
 </script>

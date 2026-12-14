@@ -102,4 +102,10 @@
               <changefreq>monthly</changefreq>
               <priority>0.5</priority>
       </url>
+      <url>
+              <loc>https://asteriacapital.org/adecuacion-locales-franquicias-cdmx.htm</loc>
+              <lastmod>2026-12-14</lastmod>
+              <changefreq>monthly</changefreq>
+              <priority>0.7</priority>
+      </url>
 </urlset>

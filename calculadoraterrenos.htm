@@ -11,25 +11,25 @@
   gtag('config', 'AW-16906201019');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora de Valor de Terreno en CDMX — Asteria Capital</title>
+<title>¿Cuánto vale mi terreno? Precio por m² en CDMX, calculadora gratis | Asteria Capital</title>
 <link rel="canonical" href="https://asteriacapital.org/calculadoraterrenos.htm">
 <meta property="og:url" content="https://asteriacapital.org/calculadoraterrenos.htm">
-<meta name="description" content="Calcula gratis el valor de tu terreno, local, oficina o casa en la Ciudad de México: potencial de desarrollo por uso de suelo, valor por rentas con cap rate sobre la TIIE y valor de aportación (JV) o de contado.">
+<meta name="description" content="Calcula gratis cuánto vale tu terreno, casa, local u oficina en la CDMX: precio por metro cuadrado según su uso de suelo y lo que se puede construir. Sin registro. Si quieres, te hacemos una valuación personalizada sin costo.">
 <meta name="keywords" content="valor terreno CDMX, calculadora terreno Ciudad de México, valuación inmobiliaria, precio metro cuadrado CDMX, Asteria Capital, desarrollo inmobiliario, aportación terreno, joint venture inmobiliario">
 <meta name="author" content="Asteria Capital">
 <meta name="robots" content="index, follow">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Calculadora de Valor de Terreno en CDMX — Asteria Capital">
-<meta property="og:description" content="Estima el valor de tu terreno en la Ciudad de México con base en zona, densidad, uso de suelo y potencial de desarrollo.">
+<meta property="og:title" content="¿Cuánto vale mi terreno? Precio por m² en CDMX, calculadora gratis | Asteria Capital">
+<meta property="og:description" content="Calcula gratis cuánto vale tu terreno, casa, local u oficina en la CDMX: precio por metro cuadrado según su uso de suelo y lo que se puede construir. Sin registro. Si quieres, te hacemos una valuación personalizada sin costo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asteria Capital">
 <meta property="og:locale" content="es_MX">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Calculadora de Valor de Terreno en CDMX">
-<meta name="twitter:description" content="Herramienta gratuita para estimar el valor de terrenos en CDMX con base en zona, densidad y uso de suelo.">
+<meta name="twitter:title" content="¿Cuánto vale mi terreno? Precio por m² en CDMX, calculadora gratis | Asteria Capital">
+<meta name="twitter:description" content="Calcula gratis cuánto vale tu terreno, casa, local u oficina en la CDMX: precio por metro cuadrado según su uso de suelo y lo que se puede construir. Sin registro. Si quieres, te hacemos una valuación personalizada sin costo.">
 
 <!-- Structured Data -->
 <script type="application/ld+json">
@@ -1268,10 +1268,10 @@ log('Calculadora v3.0 API | ?debug=1 para log en página');
       zona:(typeof st!=='undefined'&&st.zr)?st.zr.zone.name:'-',municipio:(typeof st!=='undefined'&&st.muni)||'-',
       coordenadas:(typeof st!=='undefined'&&st.lat)?(st.lat.toFixed(6)+', '+st.lng.toFixed(6)):'-',
       superficie:String(d.superficie_m2),modo:'LEAD-valuacion',valor_jv:d.valor_aportacion,valor_efectivo:d.valor_contado};
-    var p1=fetch('https://script.google.com/macros/s/AKfycbzx9ywA4EvKpChIrYxd57adlU9iWACAAVUWFWWSbk09BrAzv-HB9VEzkhi8BSIVjlw-/exec',{method:'POST',mode:'no-cors',body:JSON.stringify(row)}).then(ok);
-    var p2=fetch('https://formsubmit.co/ajax/salo@asteriacapital.org',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true'))ok();else throw 0;});
-    Promise.allSettled([p1,p2]).then(function(){if(!done)fail();});
+    var tm=setTimeout(fail,25000);
+    fetch('https://script.google.com/macros/s/AKfycbzx9ywA4EvKpChIrYxd57adlU9iWACAAVUWFWWSbk09BrAzv-HB9VEzkhi8BSIVjlw-/exec',{method:'POST',body:JSON.stringify(row)})
+      .then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(j&&j.result==='success')ok();else fail();})
+      .catch(function(){clearTimeout(tm);fail();});
   });
 })();
 </script>
